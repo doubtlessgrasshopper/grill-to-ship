@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Workflow, skills and ICM</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!--
+Source of the graphics in the template's README. The PNG files beside this one are
+screenshots of #workflow, #layers, and #change, taken in a window 960 pixels wide at
+double size, once in light mode and once in dark. #layers looks the same in both.
+When the text here changes, take them again. Setup deletes this folder.
+-->
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#ffe9e2);--teal:light-dark(#0d7680,#58c4cc);--claret:light-dark(#990f3d,#ff86a4);--lane:light-dark(#ffd3c8,#2a201b);--rule:light-dark(#e8b9ac,#46362f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0 auto;max-width:960px;background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Franklin",Arial,sans-serif}
+section{padding:32px;background:var(--bg)}
+p{margin:0;text-wrap:pretty}code{font:600 .93em/1.35 ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;overflow-wrap:anywhere}
+#map{position:relative;margin:0}
+#map svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.head,.row{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));column-gap:12px}
+.head{padding-left:46px;align-items:end;font-size:15px;line-height:1.3}
+.head div{padding:0 0 12px}.head b{display:block;font-size:18px}
+.g{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;margin-bottom:6px}
+.strip{background:#0d7680;color:#fff;writing-mode:vertical-rl;transform:rotate(180deg);display:grid;place-items:center;font-weight:600;font-size:15px;line-height:1.1}
+.builder .strip{background:#990f3d}
+.row{border-top:1px solid var(--rule);min-height:128px}
+.what{padding:14px 10px 18px 0;position:relative;z-index:2;background:var(--bg)}
+.what h3{margin:0;font-size:23px;line-height:1.15;font-weight:800}.what p{font-size:16px;line-height:1.4;margin-top:5px}
+.what code{color:var(--teal)}.builder .what code{color:var(--claret)}
+.cell{position:relative;padding:36px 4px 16px 25px;font-size:15px;line-height:1.35;background:var(--lane)}
+.cell b{display:block}.cell code{overflow-wrap:normal}
+.dot{position:absolute;left:7px;top:17px;width:15px;height:15px;border-radius:50%;background:var(--ink);z-index:1}
+.dot.r{background:var(--bg);border:3px solid var(--teal)}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:16px 0 0 46px;font-size:15px}.key span{display:flex;gap:8px;align-items:center}
+.key i{width:15px;height:15px;border-radius:50%;background:var(--ink);flex:none}.key .r{background:none;border:3px solid var(--teal)}
+.key .s{width:26px;height:0;border-radius:0;background:none;border-top:3px dashed var(--claret)}.key .k{border-top-color:var(--ink)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px}
+.steps div{--line:var(--claret);position:relative;border-top:3px solid var(--line);padding-top:12px}
+.steps div+div::before{content:"";position:absolute;left:-25px;top:-10px;border:8px solid transparent;border-left:12px solid var(--line)}
+.steps b{display:block;font-size:21px;line-height:1.2;font-weight:800;margin-bottom:5px}.steps p{font-size:16px;line-height:1.42}
+#layers{background:#0d7680;color:#fff}#layers .steps div{--line:#fff}
+</style></head><body>
+<section id="workflow"><figure id="map">
+<div class="head"><div><b>Workflow and skill</b>Each stage has a Layer 2 contract</div><div><b>Layer 3</b>Rules that last</div><div><b>Layer 4</b>This piece of work</div><div><b>Code</b>A branch, then <code>main</code></div></div>
+<div id="rows"></div>
+<div class="key"><span><i></i>Writes</span><span><i class="r"></i>Reads the rules</span><span><i class="s"></i>Sent back to build</span><span><i class="s k"></i>Rethink: back to one decision</span></div>
+</figure></section>
+
+<section id="layers"><div class="steps">
+<div><b>Layer 0: where am I?</b><p><code>AGENTS.md</code> and <code>CLAUDE.md</code> hold the roles, commands, branch rules, and the list of which skill follows which contract.</p></div>
+<div><b>Layer 1: where do I go?</b><p><code>CONTEXT.md</code> matches what you have to a stage. Bugs and small changes go straight to ticket.</p></div>
+<div><b>Layer 2: what do I do?</b><p>Each stage has its own contract. It says what to read, the steps, when to stop for you, and where to write.</p></div>
+</div></section>
+
+<section id="change"><div class="steps">
+<div><b>Reopen one decision</b><p>A review can start this with <code>rethink</code>, or you can at any time by telling Claude what you learned. Claude grills you on that decision and whatever hangs off it.</p></div>
+<div><b>Change the live spec</b><p>The spec is edited in place, with a line saying what changed and what taught you that.</p></div>
+<div><b>Recut the tickets</b><p>Unaffected tickets carry on. Waiting ones are updated, a started one is dropped and replaced, and merged work gets a new ticket.</p></div>
+</div></section>
+<script>
+const w=(t,s)=>`<i class="dot w"></i><b>${t}</b>${s||''}`,r=s=>`<i class="dot r"></i>Reads ${s}`;
+const G=[
+['You and Claude, one session','',[
+ ['Grill','<code>/grill-with-docs</code>','You type the idea, then answer round by round. Claude can call <code>research</code> and <code>prototype</code> to settle a question.',w('Project answers','Product, architecture, conventions, look, glossary, ADRs'),'',''],
+ ['Spec','<code>/to-spec</code>','You agree where the tests go, then approve the spec. It stays open to change until the feature is finished.',r('glossary, architecture, look, ADRs'),w('The spec','<code>docs/<wbr>specs/</code>'),''],
+ ['Ticket','<code>/to-tickets</code>','You approve the list of thin slices. A ticket gets exact file paths once nothing blocks it.',r('conventions'),w('Tickets','<code>docs/<wbr>tickets/</code>'),'']]],
+['The builder','builder',[
+ ['Build','No skill, the contract carries it','You paste the prompt Claude gives you into the builder, in a fresh session for each ticket.',r('conventions'),w('Report','Built, or a question'),w('Code and tests','On the ticket’s branch')]]],
+['Claude','',[
+ ['Review','<code>code-review</code>, for big or risky changes','In a fresh session, Claude reruns the tests and gives a verdict. You merge the pull request or overrule it.',w('Corrections','To any rule the change made wrong'),w('Review','Approved, sent back, or <code>rethink</code>'),w('Pull request','You merge it')]]],
+['Both','',[
+ ['Release','No skill, the contract carries it','Claude prepares the changelog. You decide, and run any step that publishes.',w('Runbook','Filled in, then corrected'),'',w('Changelog, tag')]]],
+['Both','',[
+ ['Retro','No skill: type <code>retro</code>','When a feature’s last ticket merges, Claude checks it against the spec and asks what surprised you. A few minutes, three lessons at most.',w('Lessons','Edits to rules, checklists, and stage contracts'),w('Spec finished','Until now it could still change'),'']]]];
+document.getElementById('rows').innerHTML=G.map(([who,c,rs])=>`<div class="g ${c}"><div class="strip">${who}</div><div>${rs.map(([n,s,d,a,b,e])=>`<div class="row"><div class="what"><h3>${n}</h3><p><strong>${s}</strong></p><p>${d}</p></div>${[a,b,e].map(x=>`<div class="cell">${x}</div>`).join('')}</div>`).join('')}</div></div>`).join('');
+const map=document.getElementById('map'),svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('aria-hidden','true');map.append(svg);
+const draw=()=>{
+ const o=map.getBoundingClientRect(),rows=[...map.querySelectorAll('.row')];
+ const P=(i,c)=>{const k=rows[i].querySelectorAll('.cell')[c].getBoundingClientRect(),d=map.querySelector('.dot').getBoundingClientRect(),k0=rows[0].querySelectorAll('.cell')[0].getBoundingClientRect();return{x:k.left-o.left+(d.left-k0.left)+d.width/2,y:k.top-o.top+(d.top-k0.top)+d.height/2}};
+ const top=i=>rows[i].getBoundingClientRect().top-o.top,R=11,L=[];
+ const H=(a,b)=>`M${a.x+(b.x>a.x?R:-R)} ${a.y}H${b.x+(b.x>a.x?-R-3:R+3)}`,V=(a,b)=>`M${a.x} ${a.y+R}V${b.y-R-3}`,HV=(a,b)=>`M${a.x+R} ${a.y}H${b.x-10}Q${b.x} ${a.y} ${b.x} ${a.y+10}V${b.y-R-3}`;
+ const add=(d,k)=>L.push(`<path d="${d}" fill="none" stroke="var(--${k=='m'||k=='k'?'ink':k=='s'?'claret':'teal'})" stroke-width="${k=='t'||k=='k'?2.5:3.5}" ${k=='s'||k=='k'?'stroke-dasharray="6 5"':''} marker-end="url(#${k})"/>`);
+ for(let i=0;i<4;i++)add(V(P(i,0),P(i+1,0)),'t');
+ add(HV(P(0,0),P(1,1)),'m');add(V(P(1,1),P(2,1)),'m');add(HV(P(2,1),P(3,2)),'m');add(H(P(3,2),P(3,1)),'m');add(V(P(3,1),P(4,1)),'m');add(H(P(4,1),P(4,2)),'m');add(V(P(4,2),P(5,2)),'m');
+ add(H(P(4,1),P(4,0)),'t');add(H(P(5,2),P(5,0)),'t');add(H(P(6,1),P(6,0)),'t');
+ const g=P(0,0),v=P(4,1),yb=top(5)-3,gx=rows[0].querySelectorAll('.cell')[0].getBoundingClientRect().left-o.left-6;
+ add(`M${v.x} ${v.y+R}V${yb-8}Q${v.x} ${yb} ${v.x-8} ${yb}H${gx+7}Q${gx} ${yb} ${gx} ${yb-7}V${g.y+6}Q${gx} ${g.y} ${gx+6} ${g.y}H${g.x-R-2}`,'k');
+ const b=P(3,2),y=top(4)-3;add(`M${v.x+8} ${v.y-9}V${y+8}Q${v.x+8} ${y} ${v.x+16} ${y}H${b.x-8}Q${b.x} ${y} ${b.x} ${y-8}V${b.y+R+3}`,'s');
+ svg.innerHTML=`<defs>${[['m','ink'],['s','claret'],['t','teal'],['k','ink']].map(([i,c])=>`<marker id="${i}" viewBox="0 0 8 8" refX="5" refY="4" markerWidth="${i=='t'||i=='k'?4.4:3.6}" markerHeight="${i=='t'||i=='k'?4.4:3.6}" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--${c})"/></marker>`).join('')}</defs>`+L.join('');
+};
+new ResizeObserver(draw).observe(map);draw();document.fonts&&document.fonts.ready.then(draw);
+</script></body></html>

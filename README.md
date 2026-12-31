@@ -39,6 +39,21 @@ flowchart LR
 
 Your new README explains the rest of the stages. GitHub copies a template once, so later improvements here do not reach projects you have already made.
 
+## How the Workflow, Skills, and ICM Fit Together
+
+Read down for the workflow and across for the method. Each row shows what you do, the skill that runs it, and the ICM layer it reads and writes. The dashed lines are the ways back.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="setup/images/workflow-dark.png">
+  <img src="setup/images/workflow-light.png" alt="Map of the six stages and the retro against ICM layers 3 and 4 and the code. Grill writes the project's rules in Layer 3. Spec and Ticket read those rules and write to Layer 4. Build writes code, tests, and a report. Review approves the work, sends it back to Build, or reopens one decision in Grill, and corrects any rule the change made wrong. Release writes the changelog and the runbook. Retro turns lessons into edits to the rules.">
+</picture>
+
+Skill names are shortened here, so type `/to-spec` as `/mattpocock-skills:to-spec`. The builder is Gemini unless you choose another agent during `setup`.
+
+Layers 0 to 2 are not on the map because every session goes through them first. They lead it to the right stage:
+
+<img src="setup/images/layers.png" alt="Layer 0, where am I: AGENTS.md and CLAUDE.md hold the roles, commands, branch rules, and which skill follows which contract. Layer 1, where do I go: CONTEXT.md matches what you have to a stage. Layer 2, what do I do: each stage has a contract that says what to read, the steps, when to stop for you, and where to write.">
+
 ## What Goes Where
 
 | ICM layer | Question it answers | Files |
@@ -52,6 +67,13 @@ Your new README explains the rest of the stages. GitHub copies a template once, 
 [docs/document-guide.md](docs/document-guide.md) gives every kind of document its home, and says which ones to leave out until you need them.
 
 ## Changing Your Mind
+
+When you learn something late, only what it touches changes:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="setup/images/change-dark.png">
+  <img src="setup/images/change-light.png" alt="Three steps. Reopen one decision: Claude grills you on it and whatever hangs off it. Change the live spec: it is edited in place, with a line saying what changed and why. Recut the tickets: unaffected tickets carry on, waiting ones are updated, a started one is dropped and replaced, and merged work gets a new ticket.">
+</picture>
 
 - A review can say `rethink` when the code is right but the plan was wrong. You go back over that one decision, and only the spec and tickets it touches change.
 - A spec stays open to change until its feature is finished.
