@@ -42,9 +42,11 @@ These answers only decide which files the project keeps, who builds, and its lic
    grep -rnE '\{\{[A-Z_]+\}\}' --include='*.md' --exclude-dir=setup .
    ```
 
-3. Check that you have the `grilling` and `domain-modeling` skills. If not, ask the human to type `/plugin install mattpocock-skills`.
+3. Check that you have the `grilling` and `domain-modeling` skills. If not:
+   - On the human's computer, offer to run `claude plugin install mattpocock-skills@claude-plugins-official`, which adds them for every project there.
+   - In a cloud session (`CLAUDE_CODE_REMOTE` is `true`), ask the human to add Matt Pocock's skills at https://claude.ai/customize/plugins, where they may be listed as "Skills for Real Engineers", because an install made in a session is lost with it.
 4. Show the human `AGENTS.md`, and make their corrections.
 5. Delete the `setup` row from the Triggers table in `AGENTS.md`, and the `setup/` folder.
 6. Commit to `main` and push.
 7. Offer to change two GitHub settings that a template cannot carry over: allow only squash merging, with the pull request title as the commit message, and delete branches automatically after merging. If GitHub refuses, as it does in cloud sessions, tell the human to set both in the repo's Settings, under General.
-8. Tell the human the next step: type `/mattpocock-skills:grill-with-docs` and their first idea. If the whole project is too big to talk through in one session, `/mattpocock-skills:wayfinder` comes first.
+8. Tell the human the next step. If the skills were only just added, they first load them: `/reload-plugins` on their computer, or a new session in the cloud. Then they type `/mattpocock-skills:grill-with-docs` and their first idea. If the whole project is too big to talk through in one session, `/mattpocock-skills:wayfinder` comes first.

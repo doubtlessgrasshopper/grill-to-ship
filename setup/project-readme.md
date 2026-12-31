@@ -8,7 +8,7 @@ The commands are in the Commands table in [AGENTS.md](AGENTS.md).
 
 ## How Work Happens Here
 
-The skills below are the [mattpocock skills](https://github.com/mattpocock/skills). Add them in Claude Code with `/plugin install mattpocock-skills`.
+The skills below are the [mattpocock skills](https://github.com/mattpocock/skills). Each person adds them once per computer, by typing `/plugin install mattpocock-skills` in Claude Code. For cloud sessions, add them at [claude.ai/customize/plugins](https://claude.ai/customize/plugins).
 
 | Stage | You | Then |
 |-------|-----|------|

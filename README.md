@@ -26,9 +26,10 @@ flowchart LR
 ## What You Need
 
 - [Claude Code](https://code.claude.com/docs), which plans and reviews
-- The mattpocock skills: type `/plugin install mattpocock-skills` in Claude Code
+- The mattpocock skills. `setup` offers to install them if they are missing. To use them in Claude Code cloud sessions, add them once at [claude.ai/customize/plugins](https://claude.ai/customize/plugins).
 - An agent to build the tickets. The default is Gemini in the Antigravity CLI. Any coding agent that can read the repo and run commands will do, including a separate Claude Code session.
 - The [GitHub CLI](https://cli.github.com), so Claude can open pull requests
+- Git 2.30 or newer, if you clone this repo itself, because it uses the SHA-256 format
 
 ## Start a Project
 
